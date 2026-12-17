@@ -149,7 +149,7 @@
     <h1>Desejada<br>não basta.</h1>
     <div class="sub">O que faz um homem escolher uma mulher para ficar.</div>
     <p>Algumas mulheres são notadas. Outras são escolhidas para ficar. Este livro mostra, com calma e clareza, o que separa uma coisa da outra. Sem joguinhos e sem manipulação.</p>
-    <div style="margin-top:30px"><a class="btn cta" href="https://pay.hotmart.com/K104519408I">Quero ler agora</a></div>
+    <div style="margin-top:30px"><a class="btn cta" href="https://pay.hotmart.com/K104519408I?off=dyixyo5t&amp;checkoutMode=10">Quero ler agora</a></div>
     <div class="micro">eBook em PDF · <b class="ouro">R$ 27</b> no Pix ou cartão · preço de lançamento até 31/12</div>
     <div class="confia"><span>Pagamento seguro pela Hotmart</span><span>Acesso imediato</span><span>Garantia de 7 dias</span></div>
   </div>
@@ -199,7 +199,7 @@
       <li>Sinais de alerta: quando não é falta de interesse, é falta de respeito</li>
       <li>A mulher inesquecível em cada fase da vida</li></ul></div>
   </div>
-  <div class="centro" style="margin-top:48px"><a class="btn cta" href="https://pay.hotmart.com/K104519408I">Quero o livro por R$ 27</a><div class="micro">Preço de lançamento até 31/12 · depois R$ 37 · Pix ou cartão</div></div>
+  <div class="centro" style="margin-top:48px"><a class="btn cta" href="https://pay.hotmart.com/K104519408I?off=dyixyo5t&amp;checkoutMode=10">Quero o livro por R$ 27</a><div class="micro">Preço de lançamento até 31/12 · depois R$ 37 · Pix ou cartão</div></div>
 </div></section>
 
 <section class="s creme"><div class="w" style="max-width:780px">
@@ -289,9 +289,9 @@
     <div class="preco"><small>R$</small>27</div>
     <div class="local">Preço de lançamento até 31 de dezembro · Pix ou cartão · pagamento único</div>
     <div class="depois">A partir de 1 de janeiro: R$ 37</div>
-    <div class="local" style="margin-top:14px">Em Portugal <b>5 €</b> · em Angola <b>US$ 4,27</b></div>
+    <div class="local" style="margin-top:14px">Em Portugal <b>5 €</b> · em Angola <a class="ckt" href="https://pay.hotmart.com/K104519408I?checkoutMode=10" style="color:inherit;text-decoration:underline"><b>US$ 4,27</b></a></div>
     <div class="micro" style="margin:0 0 26px">A Hotmart processa o pagamento com segurança e mostra o valor exato antes de você confirmar.</div>
-    <a class="btn cta" href="https://pay.hotmart.com/K104519408I">Quero o meu exemplar</a>
+    <a class="btn cta" href="https://pay.hotmart.com/K104519408I?off=dyixyo5t&amp;checkoutMode=10">Quero o meu exemplar</a>
     <div class="micro">Garantia de 7 dias · se não for para você, devolvemos o valor</div>
   </div>
 </div></section>
@@ -314,13 +314,13 @@
   <details><summary>Isto vai funcionar no meu caso?</summary><p>Nenhum livro decide por você, e desconfie de quem promete isso. O que este livro oferece é clareza sobre o que está acontecendo, uma forma calma de agir e um plano de 21 dias para praticar no seu ritmo. Se não fizer sentido para você, tem 7 dias de garantia.</p></details>
   <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso dentro do prazo e receba o valor de volta.</p></details>
   <div class="centro fecho"><p class="lead">Você não precisa ser mais desejada.<br>Precisa ser escolhida por quem vale a pena.</p></div>
-  <div class="centro" style="margin-top:34px"><a class="btn cta" href="https://pay.hotmart.com/K104519408I">Quero ler agora</a><div class="micro">eBook em PDF · R$ 27 no Pix ou cartão até 31/12 · acesso imediato · garantia de 7 dias</div></div>
+  <div class="centro" style="margin-top:34px"><a class="btn cta" href="https://pay.hotmart.com/K104519408I?off=dyixyo5t&amp;checkoutMode=10">Quero ler agora</a><div class="micro">eBook em PDF · R$ 27 no Pix ou cartão até 31/12 · acesso imediato · garantia de 7 dias</div></div>
 </div></section>
 
 <div class="rodape">© Miguel Manuel · Desejada Não Basta · Todos os direitos reservados</div>
 </div>
 
-<div class="dnb-barra" id="dnbBarra" aria-hidden="true"><div class="t"><small>Desejada Não Basta · lançamento até 31/12</small>R$ 27 · Pix ou cartão</div><a class="cta" href="https://pay.hotmart.com/K104519408I" tabindex="-1">Quero o meu</a></div>
+<div class="dnb-barra" id="dnbBarra" aria-hidden="true"><div class="t"><small>Desejada Não Basta · lançamento até 31/12</small>R$ 27 · Pix ou cartão</div><a class="cta" href="https://pay.hotmart.com/K104519408I?off=dyixyo5t&amp;checkoutMode=10" tabindex="-1">Quero o meu</a></div>
 <script>
 document.documentElement.classList.add('js');
 /* Pixel da Meta: basta pôr o ID do conjunto de dados entre as aspas. Vazio = pixel desligado. */
@@ -342,9 +342,12 @@ var DNB_PIXEL_ID = '2337341800447730';
   var q = new URLSearchParams(location.search), extra = new URLSearchParams();
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(q.get(k)) extra.set(k, q.get(k)); });
   extra.set('src', q.get('utm_source') || 'pagina');
-  var links = document.querySelectorAll('a.cta');
+  /* Em Angola o preço de lançamento é US$ 4,27 (oferta base); no Brasil e em Portugal, R$ 27 e 5 € (oferta de lançamento). */
+  var ao = false; try { ao = Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Luanda'; } catch(e){}
+  var links = document.querySelectorAll('a.cta, a.ckt');
   for (var i=0;i<links.length;i++){
     var a = links[i], u = new URL(a.href);
+    if (ao) u.searchParams.delete('off');
     extra.forEach(function(v,k){ u.searchParams.set(k, v); });
     a.href = u.toString();
     a.addEventListener('click', function(){
